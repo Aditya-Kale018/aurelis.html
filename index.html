@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelis Digital - Company Profile (Light Theme & Complete Capabilities)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-alt: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #2563eb;
+      --accent-purple: #7c3aed;
+      --accent-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      --banner-bg: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #cbd5e1;
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PDF Page Structure */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 16mm 18mm;
+      margin: 0 auto 10mm auto;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-color);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    @media print {
+      body {
+        background-color: var(--bg-light);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        width: 100%;
+        height: 100vh;
+        page-break-after: always;
+      }
+    }
+
+    /* Header & Footer Components */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+    }
+
+    .header-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .gradient-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Section Typography */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--text-main);
+      padding-bottom: 6px;
+      margin-top: 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-title-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+      text-transform: uppercase;
+    }
+
+    .section-subtitle-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-purple);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* Layout Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-body {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Badges & Tags */
+    .tech-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 4px;
+      margin-top: 8px;
+    }
+
+    .tag-purple { background: #f3e8ff; color: #6b21a8; }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+    .tag-green { background: #dcfce7; color: #166534; }
+    .tag-dark { background: #1e293b; color: #f8fafc; }
+
+    /* Modern Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-bottom: 16px;
+    }
+
+    .data-table th {
+      background: var(--banner-bg);
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .data-table tr:nth-child(even) {
+      background-color: var(--bg-card);
+    }
+
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    .price-highlight {
+      font-weight: 800;
+      color: var(--accent-purple);
+    }
+
+    /* Special Banner / Callout Boxes */
+    .top-banner {
+      background: var(--banner-bg);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      margin-bottom: 20px;
+    }
+
+    .banner-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #93c5fd;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .callout-box {
+      border-left: 4px solid var(--accent-blue);
+      background: #eff6ff;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      background: var(--accent-blue);
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- LIGHT VERSION OF YOUR ORIGINAL PROFILE -->
+  <!-- ========================================== -->
+
+  <!-- LIGHT PAGE 1: COVER -->
+  <div class="page">
+    <div class="header">
+      <img src="AurelisDark.png" alt="Aurelis Digital Logo" class="brand-logo" style ="height:50px">
+      <span class="header-tag">Capabilities & Profile</span>
+    </div>
+
+    <div style="margin: auto 0;">
+      <span style="display: inline-block; padding: 6px 16px; border-radius: 20px; background: #eff6ff; border: 1px solid #bfdbfe; color: var(--accent-blue); font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px;">
+        DESIGN-FIRST DIGITAL AGENCY
+      </span>
+      <h1 style="font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 18px; letter-spacing: -1px; color: var(--text-main);">
+        We build digital experiences that <span class="gradient-text">convert viewers into clients.</span>
+      </h1>
+      <p style="font-size: 16px; color: var(--text-muted); max-width: 580px; font-weight: 400;">
+        Engineering high-performance websites, visually compelling brand platforms, and modern web infrastructure designed to scale your business.
+      </p>
+    </div>
+
+    <div class="footer">
+      <span>Aurelis Digital &copy; 2026</span>
+      <span>www.aurelisdigital.com</span>
+    </div>
+  </div>
+
+  <!-- LIGHT PAGE 2: SERVICES & OVERVIEW -->
+  <div class="page">
+    <div class="header">
+      <img src="AurelisDark.png" alt="Aurelis Digital Logo" class="brand-logo" style ="height:50px">
+      <span class="header-tag">Overview & Services</span>
+    </div>
+
+    <div style="margin: 16px 0;">
+      <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 4px;">How We Work</h2>
+      <p class="section-desc">We bridge the gap between elevated brand aesthetics and high-converting performance marketing.</p>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="card">
+          <h3 class="card-title">Design-First Engineering</h3>
+          <p class="card-body">A visually weak website erodes trust instantly. We craft bespoke visual systems, ultra-responsive layouts, and dynamic micro-interactions that make your brand feel like an industry leader from the first second.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Built for Conversion</h3>
+          <p class="card-body">Beauty without structure fails to yield revenue. Our designs utilize strategic visual hierarchy, precise typography, and frictionless UX paths engineered specifically to turn site visitors into high-value leads.</p>
+        </div>
+      </div>
+
+      <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 4px;">Core Services</h2>
+      <p class="section-desc">Comprehensive digital solutions tailored to modern business requirements.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title" style="color: var(--accent-blue);">01. Custom Web Design & Development</h3>
+          <p class="card-body">High-speed, scalable websites designed tailored to your identity. Built on modern stacks (Next.js, Webflow, or headless CMS setups) optimized for core web vitals and SEO excellence.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="color: var(--accent-blue);">02. UX/UI & Website Redesign</h3>
+          <p class="card-body">Transform outdated, slow platforms into sleek, modern web experiences. We audit user drop-off points, redesign full interface systems, and refine conversion funnels.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="color: var(--accent-purple);">03. Web Maintenance & Growth Retainers</h3>
+          <p class="card-body">Continuous visual updates, landing page builds, speed optimization, security updates, and CRO adjustments to keep your site fresh and performant every month.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="color: var(--accent-purple);">04. Visual Identity & Brand Assets</h3>
+          <p class="card-body">Developing cohesive design assets including logo design, interactive UI kits, design tokens, and digital collateral that maintain brand consistency across all customer touchpoints.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Aurelis Digital Profile</span>
+      <span>Page 02</span>
+    </div>
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- COMPLETE IMPLEMENTATION OF ATTACHED IMAGES -->
+  <!-- ========================================== -->
+
+  <!-- IMAGE PAGE 1: OVERVIEW & CORE CAPABILITY PILLARS -->
+  <div class="page">
+    <div class="top-banner">
+      <div>
+        <span class="banner-badge">ENTERPRISE DIGITAL SOLUTIONS & AI ARCHITECTURE</span>
+        <h1 style="font-size: 28px; font-weight: 800; letter-spacing: -0.5px;">AURELIS DIGITAL</h1>
+        <p style="font-size: 12px; color: #cbd5e1; max-width: 440px; margin-top: 6px;">
+          High-performance custom software, bespoke web applications, and autonomous RAG AI systems built to scale small and medium-sized businesses globally.
+        </p>
+      </div>
+      <div style=" padding: 10px 16px; border-radius: 8px;">
+        <img src="AurelisWhite.png" alt="Aurelis Digital" style="height: 50px;">
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top: 0;">
+      <span class="section-title-num">01. WHO WE ARE & HOW WE WORK</span>
+      <span class="section-subtitle-tag">ENGINEERING EXCELLENCE</span>
+    </div>
+
+    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+      <strong>Aurelis Digital</strong> is a boutique technology studio specializing in high-impact software engineering, custom digital platform creation, and AI workflow automation. We bridge the gap between complex software architecture and tangible business ROI, helping growing SMBs digitize operations, convert more leads, and automate repetitive manual labor.
+    </p>
+
+    <div class="grid-3" style="margin-bottom: 24px;">
+      <div class="card">
+        <h4 class="card-title">💡 Outcome-Driven</h4>
+        <p class="card-body">We don't build software just for code's sake. Every feature is engineered to directly boost conversion rates, save employee hours, or reduce operational overhead.</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">⚡ Modern Tech Stack</h4>
+        <p class="card-body">Zero bloat, zero legacy templates. Powered by React, Next.js, Node.js, Python, PostgreSQL, and state-of-the-art LLM vector databases for ultra-fast performance.</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">🤖 AI-First Native</h4>
+        <p class="card-body">We natively integrate RAG AI agents and automated webhooks directly into your core business tools, turning static websites into 24/7 intelligent sales reps.</p>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="section-title-num">CORE CAPABILITY PILLARS</span>
+      <span class="section-subtitle-tag">END-TO-END SERVICES</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4 class="card-title">1. High-Converting Brand Web Platforms</h4>
+        <p class="card-body">Bespoke portfolio and corporate web presences with sub-second page loads, conversion-focused design, interactive forms, dynamic CMS, and enterprise SEO optimization.</p>
+        <span class="tech-tag tag-purple">Next.js</span>
+        <span class="tech-tag tag-blue">Tailwind CSS</span>
+        <span class="tech-tag tag-green">Sanity/CMS</span>
+      </div>
+
+      <div class="card">
+        <h4 class="card-title">2. Full-Stack Web Apps & Portals</h4>
+        <p class="card-body">Custom web applications, customer dashboards, internal operational tools, secure authentication, multi-tier user roles, and seamlessly integrated payment gateways.</p>
+        <span class="tech-tag tag-purple">Node.js / Python</span>
+        <span class="tech-tag tag-blue">PostgreSQL</span>
+        <span class="tech-tag tag-green">Stripe / Razorpay</span>
+      </div>
+
+      <div class="card">
+        <h4 class="card-title">3. Autonomous AI Agents (RAG Architecture)</h4>
+        <p class="card-body">Custom Retrieval-Augmented Generation AI systems trained on your private company knowledge base, manuals, and FAQs. Handles complex support & lead intake automatically.</p>
+        <span class="tech-tag tag-dark">LangChain / LlamaIndex</span>
+        <span class="tech-tag tag-purple">Pinecone Vector DB</span>
+        <span class="tech-tag tag-blue">OpenAI / Claude API</span>
+      </div>
+
+      <div class="card">
+        <h4 class="card-title">4. Workflow Automation & Operations</h4>
+        <p class="card-body">Eliminate manual data entry. We link your forms, web application, CRM, messaging channels (WhatsApp/Email), and invoicing tools into seamless automated pipelines.</p>
+        <span class="tech-tag tag-blue">Make / n8n</span>
+        <span class="tech-tag tag-green">WhatsApp API</span>
+        <span class="tech-tag tag-dark">Webhooks & APIs</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>AURELIS DIGITAL | Capabilities & Services Profile</span>
+      <span>Page 03</span>
+    </div>
+  </div>
+
+  <!-- IMAGE PAGE 2: GUARANTEE & SERVICE CATALOG -->
+  <div class="page">
+    <div>
+     
+
+      <div class="section-header">
+        <span class="section-title-num">02. DETAILED SERVICE CATALOG & DELIVERABLES</span>
+        <span class="section-subtitle-tag">SOLUTIONS STACK</span>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">SERVICE CATEGORY</th>
+            <th style="width: 44%;">CORE DELIVERABLES & FEATURES</th>
+            <th style="width: 28%;">IDEAL BUSINESS TARGET</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Portfolio & Landing Pages</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">Fast Launch (1–2 Weeks)</span>
+            </td>
+            <td>
+              • 3–5 Custom Designed Pages<br>
+              • Figma UI/UX Mockups & Interactive Prototypes<br>
+              • Responsive Mobile & Desktop Optimization<br>
+              • Contact Lead Forms & Analytics Integration
+            </td>
+            <td>Consultants, Boutique Agencies, Local Services, High-Growth Founders</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Corporate Web Applications</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">Interactive Systems (2–4 Weeks)</span>
+            </td>
+            <td>
+              • 8–15 Dynamic Pages + Content Management System (CMS)<br>
+              • Custom Animations & High-Converting Call-to-Actions<br>
+              • Blog/Resources Hub & Advanced SEO Architecture<br>
+              • CRM Lead Synchronization & Webhook Triggers
+            </td>
+            <td>Mid-sized B2B Businesses, Healthcare, Real Estate, Professional Services</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Full-Stack Software & SaaS</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">Custom Platform (4–8 Weeks)</span>
+            </td>
+            <td>
+              • User & Admin Dashboards with Role-Based Access<br>
+              • Relational Database Architecture (PostgreSQL/MongoDB)<br>
+              • Secure Payment Gateways (Stripe, Razorpay, Subscriptions)<br>
+              • RESTful / GraphQL APIs & Third-Party Service Sync
+            </td>
+            <td>SaaS Startups, E-Commerce Brands, Enterprise Operations Portals</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Custom RAG AI Agents</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">Autonomous AI (2–3 Weeks)</span>
+            </td>
+            <td>
+              • Document & Data Scraping (PDFs, URLs, Notion, Databases)<br>
+              • Vector Embeddings & Semantic Search Engine Setup<br>
+              • Web Widget + WhatsApp Business / Telegram Integration<br>
+              • Hallucination Guardrails & Analytics Dashboard
+            </td>
+            <td>E-Commerce, Legal & Financial Advisory, Medical Clinics, Customer Support Teams</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>End-to-End Workflow Auto</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">Process Automation (1–2 Weeks)</span>
+            </td>
+            <td>
+              • Connecting Lead Channels to HubSpot/Zoho/Salesforce<br>
+              • Automated Invoice & Proposal Generation<br>
+              • Instant Email & WhatsApp Customer Notification Triggers<br>
+              • Custom n8n / Make / Webhook Architecture
+            </td>
+            <td>Logistics, Agencies, Service Providers handling 50+ inbound leads/week</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-header" style="margin-top: 24px;">
+        <span class="section-title-num">TECHNOLOGY INFRASTRUCTURE & SECURITY</span>
+        <span class="section-subtitle-tag">ENTERPRISE GRADE</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <h4 class="card-title">Frontend</h4>
+          <p class="card-body">Next.js 15, React, TypeScript, Tailwind CSS, Framer Motion, HTML5/CSS3.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">Backend & DB</h4>
+          <p class="card-body">Node.js, Express, Python (FastAPI), PostgreSQL, Supabase, Redis, Prisma.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">AI & Vectors</h4>
+          <p class="card-body">OpenAI GPT-4o, Claude 3.5, LangChain, Pinecone, Qdrant, ChromaDB.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">Cloud & DevOps</h4>
+          <p class="card-body">AWS, Vercel, Docker, GitHub Actions CI/CD, Cloudflare Security.</p>
+        </div>
+      </div>
+
+      <div class="callout-box" style="margin-top: 16px;">
+        <h4 style="font-size: 12px; font-weight: 800;">Additional High-Value Add-Ons</h4>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+          <strong>Digital Architecture & UX Audit:</strong> Standalone technical evaluation of legacy websites or codebases ($350 / ₹25,000).<br>
+          <strong>Knowledge Base Optimization:</strong> Monthly AI vector database re-indexing, prompt tuning, and sync with new company data ($300/mo / ₹20,000/mo).
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>AURELIS DIGITAL | Capabilities & Services Profile</span>
+      <span>Page 04</span>
+    </div>
+  </div>
+
+  <!-- IMAGE PAGE 3: TRANSPARENT PRICING & MILESTONES -->
+  <div class="page">
+    <div>
+      <div class="section-header" style="margin-top: 0;">
+        <span class="section-title-num">03. TRANSPARENT PRICING ARCHITECTURE</span>
+        <span class="section-subtitle-tag">INVESTMENT BENCHMARKS</span>
+      </div>
+
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+        We offer fixed-price milestone billing for individual builds and transparent monthly retainer structures for ongoing dev operations. Below are average project investments across domestic SMB and global export markets.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 36%;">PROJECT TYPE</th>
+            <th style="width: 32%;">DOMESTIC SMB TIER (INR)</th>
+            <th style="width: 32%;">INTERNATIONAL / EXPORT TIER (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Basic Portfolio / Landing Site</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">3–5 pages, responsive design, contact form</span>
+            </td>
+            <td class="price-highlight">₹35,000 – ₹60,000</td>
+            <td class="price-highlight">$1,000 – $2,200</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Advanced Corporate Web Application</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">CMS, dynamic forms, animations, blog</span>
+            </td>
+            <td class="price-highlight">₹60,000 – ₹1,50,000</td>
+            <td class="price-highlight">$2,200 – $4,500</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Full Custom Software / SaaS Portal</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">Dashboards, DB, Auth, Stripe/Razorpay</span>
+            </td>
+            <td class="price-highlight">₹2,50,000 – ₹6,00,000+</td>
+            <td class="price-highlight">$7,500 – $18,000+</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Standalone RAG AI Support Agent</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">Vector DB, web widget, document training</span>
+            </td>
+            <td class="price-highlight">₹50,000 – ₹1,20,000</td>
+            <td class="price-highlight">$1,800 – $3,500</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Enterprise RAG + Multi-Workflow Auto</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">WhatsApp API, CRM webhooks, multi-source RAG</span>
+            </td>
+            <td class="price-highlight">₹1,50,000 – ₹3,50,000</td>
+            <td class="price-highlight">$4,500 – $9,500</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Managed Web & AI Care Plan (Retainer)</strong><br>
+              <span style="font-size: 9.5px; color: var(--text-muted);">Hosting, updates, vector maintenance, SLA</span>
+            </td>
+            <td class="price-highlight">₹12,000 – ₹35,000 / mo</td>
+            <td class="price-highlight">$350 – $900 / mo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-header" style="margin-top: 24px;">
+        <span class="section-title-num">STANDARD PROJECT PRICE SPLIT (FOR INVOICING)</span>
+        <span class="section-subtitle-tag">MILESTONE STRUCTURE</span>
+      </div>
+
+      <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 12px;">
+        For transparent budgeting and smooth invoicing, every Aurelis Digital project estimate is itemized into discrete functional phases:
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 32%;">PHASE COMPONENT</th>
+            <th style="width: 18%;">BUDGET %</th>
+            <th style="width: 50%;">KEY DELIVERABLES INCLUDED IN MILESTONE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Discovery & System Architecture</strong></td>
+            <td style="font-weight: 700; color: var(--accent-purple);">10%</td>
+            <td>Technical specifications, database ERDs, API routing maps, project timeline.</td>
+          </tr>
+          <tr>
+            <td><strong>2. UI/UX Design & Prototyping</strong></td>
+            <td style="font-weight: 700; color: var(--accent-purple);">15% – 20%</td>
+            <td>Figma design system, high-fidelity responsive page layouts, user flow maps.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Frontend Development</strong></td>
+            <td style="font-weight: 700; color: var(--accent-purple);">25% – 30%</td>
+            <td>Next.js/React component development, state management, UI polish & animations.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Backend & Database Engineering</strong></td>
+            <td style="font-weight: 700; color: var(--accent-purple);">25% – 30%</td>
+            <td>Database schemas, REST/GraphQL APIs, payment gateway, authentication, security.</td>
+          </tr>
+          <tr>
+            <td><strong>5. AI Engine & RAG Integration</strong></td>
+            <td style="font-weight: 700; color: var(--accent-purple);">15% – 20%</td>
+            <td>Vector embeddings, knowledge base indexing, LLM guardrails, API connections.</td>
+          </tr>
+          <tr>
+            <td><strong>6. QA, Testing & Deployment</strong></td>
+            <td style="font-weight: 700; color: var(--accent-purple);">10%</td>
+            <td>Cross-browser QA, load testing, cloud deployment (AWS/Vercel), DNS & handover.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-box">
+        <h4 style="font-size: 11.5px; font-weight: 800;">Payment Terms & Schedule</h4>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+          Standard Payment Terms: <strong>40% Upfront Kickoff</strong> | <strong>30% Milestone Deliverable (Alpha/Beta Build)</strong> | <strong>30% Final Testing & Launch.</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>AURELIS DIGITAL | Capabilities & Services Profile</span>
+      <span>Page 05</span>
+    </div>
+  </div>
+
+  <!-- IMAGE PAGE 4: DELIVERY PROCESS & WHY CLIENTS CHOOSE US -->
+  <div class="page">
+    <div>
+      <div class="section-header" style="margin-top: 0;">
+        <span class="section-title-num">04. OUR PROVEN 5-STEP DELIVERY PROCESS</span>
+        <span class="section-subtitle-tag">SEAMLESS EXECUTION</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="card">
+          <div class="step-badge">1</div>
+          <h4 class="card-title">Discovery & Scoping</h4>
+          <p class="card-body">We analyze your current operational bottlenecks, review brand guidelines, define system requirements, and map out a clear technical blueprint with locked milestones.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">2</div>
+          <h4 class="card-title">UI/UX Prototyping</h4>
+          <p class="card-body">We design pixel-perfect Figma prototypes showing exact user journeys, mobile layouts, and micro-interactions before a single line of code is written.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">3</div>
+          <h4 class="card-title">Agile Core Development</h4>
+          <p class="card-body">Our engineering team builds clean, modular frontend components and robust backend APIs, integrated with your AI models or automated workflows in sprint cycles.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">4</div>
+          <h4 class="card-title">Testing & Security Audit</h4>
+          <p class="card-body">Rigorous end-to-end testing across devices, speed optimization, SSL configuration, security hardening, and hallucination checks for AI agents.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 28px;">
+        <div class="step-badge">5</div>
+        <h4 class="card-title">Deployment, Training & Ongoing Retainer Ops</h4>
+        <p class="card-body">Smooth production deployment to Vercel/AWS, admin team training video guides, complete handover of repository access, and seamless transition into our Monthly Maintenance Care Plan.</p>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title-num">05. WHY CLIENTS CHOOSE AURELIS DIGITAL</span>
+        <span class="section-subtitle-tag">COMPETITIVE EDGE</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 28px;">
+        <div class="card">
+          <h4 class="card-title">🚀 Sub-Second Speed</h4>
+          <p class="card-body">Websites optimized for 95+ Google PageSpeed scores, driving higher organic SEO rankings and lower ad cost-per-click.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">🔒 Enterprise Security</h4>
+          <p class="card-body">Strict data isolation, encrypted database fields, secure API tokens, and zero exposure of client data to public AI models.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">📈 Tangible ROI</h4>
+          <p class="card-body">Our AI chatbots and automated lead pipelines save an average of 20–30 hours per week in manual support labor.</p>
+        </div>
+      </div>
+
+      <div class="top-banner" style="margin-bottom: 0;">
+        <div>
+          <span style="font-size: 10px; font-weight: 700; color: #93c5fd; letter-spacing: 1px; text-transform: uppercase;">READY TO ELEVATE YOUR DIGITAL OPERATIONS?</span>
+          <h2 style="font-size: 20px; font-weight: 800; margin: 4px 0 10px 0;">Let's Build Something Exceptional Together.</h2>
+          <p style="font-size: 11px; color: #cbd5e1; max-width: 420px; margin-bottom: 14px;">
+            Schedule a 30-minute technical strategy call. We'll analyze your current software stack or website and present a tailored roadmap for your business.
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <span style="background: white; color: var(--text-main); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 6px;">✉ contact.aurelisdigital@gmail.com</span>
+            <span style="background: white; color: var(--text-main); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 6px;">🌐 www.aurelis-digital.com</span>
+          </div>
+        </div>
+        <div style="background: white; padding: 12px 18px; border-radius: 8px; text-align: center;">
+          <img src="AurelisDark.png" alt="Aurelis Digital" style="height: 36px; display: block; margin: 0 auto 6px auto;">
+          <span style="font-size: 9px; font-weight: 800; color: #000; display: block;">India & International Global Remote</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>AURELIS DIGITAL | Capabilities & Services Profile</span>
+      <span>Page 06</span>
+    </div>
+  </div>
+
+</body>
+</html>
